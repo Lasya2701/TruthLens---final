@@ -1,0 +1,8 @@
+{
+  "name": "TruthLens – AI-Powered Fake News Detection System",
+  "description": "An NLP and Machine Learning web application that analyzes news headlines and article text using TF-IDF vectorization and Logistic Regression to classify articles as Likely Real News or Likely Fake News.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

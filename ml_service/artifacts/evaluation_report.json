@@ -1,0 +1,221 @@
+{
+  "class_balance": {
+    "train": {
+      "REAL": 105,
+      "FAKE": 105
+    },
+    "validation": {
+      "REAL": 32,
+      "FAKE": 32
+    },
+    "test": {
+      "REAL": 38,
+      "FAKE": 38
+    }
+  },
+  "data_leakage_audit": {
+    "train_vs_val": {
+      "exact_duplicates": 0,
+      "near_duplicates_jaccard_ge_0_45": 0,
+      "max_trigram_jaccard": 0.0345,
+      "leakage_detected": false
+    },
+    "train_vs_test": {
+      "exact_duplicates": 0,
+      "near_duplicates_jaccard_ge_0_45": 0,
+      "max_trigram_jaccard": 0.0465,
+      "leakage_detected": false
+    },
+    "val_vs_test": {
+      "exact_duplicates": 0,
+      "near_duplicates_jaccard_ge_0_45": 0,
+      "max_trigram_jaccard": 0.0435,
+      "leakage_detected": false
+    }
+  },
+  "model_metadata": {
+    "algorithm": "TF-IDF + L2 Logistic Regression (Platt-Calibrated)",
+    "selected_family": "logistic_regression",
+    "tuned_hyperparameter": 0.0005,
+    "training_samples": 210,
+    "validation_samples": 64,
+    "real_samples": 105,
+    "fake_samples": 105,
+    "vocabulary_size": 857,
+    "cv_folds": 5,
+    "cv_accuracy": 97.62,
+    "val_accuracy": 98.44,
+    "val_log_loss": 0.109,
+    "val_brier_score": 0.0191,
+    "calibration_method": "Validation Platt Scaling (Logistic Calibration)",
+    "platt_scale": 1.6156,
+    "platt_shift": -0.0164,
+    "benchmark_comparison": [
+      {
+        "family": "logistic_regression",
+        "name": "TF-IDF + L2 Logistic Regression",
+        "tuned_hyperparameter": 0.0005,
+        "train_cv_accuracy_pct": 97.62,
+        "train_cv_log_loss": 0.2437,
+        "val_accuracy_pct": 98.44,
+        "val_calibrated_log_loss": 0.109,
+        "val_brier_score": 0.0191
+      },
+      {
+        "family": "multinomial_nb",
+        "name": "TF-IDF + Multinomial Naive Bayes",
+        "tuned_hyperparameter": 0.25,
+        "train_cv_accuracy_pct": 96.67,
+        "train_cv_log_loss": 0.2257,
+        "val_accuracy_pct": 96.88,
+        "val_calibrated_log_loss": 0.1113,
+        "val_brier_score": 0.0229
+      },
+      {
+        "family": "linear_svm",
+        "name": "TF-IDF + L2 Linear SVM",
+        "tuned_hyperparameter": 0.0005,
+        "train_cv_accuracy_pct": 98.1,
+        "train_cv_log_loss": 0.4324,
+        "val_accuracy_pct": 98.44,
+        "val_calibrated_log_loss": 0.2209,
+        "val_brier_score": 0.0449
+      }
+    ]
+  },
+  "abstention_config": {
+    "confidence_threshold": 0.5685,
+    "min_matched_features": 4,
+    "min_coverage_ratio": 0.138,
+    "validation_selected_coverage_pct": 92.2,
+    "validation_selected_error_pct": 0.0,
+    "risk_coverage_samples": [
+      {
+        "tau": 0.517,
+        "coverage_pct": 93.8,
+        "selective_error_pct": 1.67,
+        "covered_count": 60,
+        "error_count": 1
+      },
+      {
+        "tau": 0.5685,
+        "coverage_pct": 92.2,
+        "selective_error_pct": 0.0,
+        "covered_count": 59,
+        "error_count": 0
+      },
+      {
+        "tau": 0.695,
+        "coverage_pct": 92.2,
+        "selective_error_pct": 0.0,
+        "covered_count": 59,
+        "error_count": 0
+      },
+      {
+        "tau": 0.7874,
+        "coverage_pct": 90.6,
+        "selective_error_pct": 0.0,
+        "covered_count": 58,
+        "error_count": 0
+      },
+      {
+        "tau": 0.7992,
+        "coverage_pct": 90.6,
+        "selective_error_pct": 0.0,
+        "covered_count": 58,
+        "error_count": 0
+      },
+      {
+        "tau": 0.8017,
+        "coverage_pct": 89.1,
+        "selective_error_pct": 0.0,
+        "covered_count": 57,
+        "error_count": 0
+      },
+      {
+        "tau": 0.8086,
+        "coverage_pct": 87.5,
+        "selective_error_pct": 0.0,
+        "covered_count": 56,
+        "error_count": 0
+      },
+      {
+        "tau": 0.8161,
+        "coverage_pct": 85.9,
+        "selective_error_pct": 0.0,
+        "covered_count": 55,
+        "error_count": 0
+      },
+      {
+        "tau": 0.831,
+        "coverage_pct": 84.4,
+        "selective_error_pct": 0.0,
+        "covered_count": 54,
+        "error_count": 0
+      },
+      {
+        "tau": 0.8445,
+        "coverage_pct": 82.8,
+        "selective_error_pct": 0.0,
+        "covered_count": 53,
+        "error_count": 0
+      }
+    ]
+  },
+  "test_evaluation": {
+    "test_samples": 76,
+    "confusion_matrix": {
+      "REAL": {
+        "REAL": 37,
+        "FAKE": 0,
+        "UNCERTAIN": 1
+      },
+      "FAKE": {
+        "REAL": 0,
+        "FAKE": 38,
+        "UNCERTAIN": 0
+      }
+    },
+    "accuracy_selective_covered_pct": 100.0,
+    "accuracy_overall_strict_pct": 98.68,
+    "raw_binary_accuracy_pct": 100.0,
+    "per_class": {
+      "REAL": {
+        "precision_pct": 100.0,
+        "recall_overall_pct": 97.37,
+        "recall_covered_pct": 100.0,
+        "f1_score_pct": 98.67
+      },
+      "FAKE": {
+        "precision_pct": 100.0,
+        "recall_overall_pct": 100.0,
+        "recall_covered_pct": 100.0,
+        "f1_score_pct": 100.0
+      }
+    },
+    "false_positive_rate_overall_pct": 0.0,
+    "false_positive_rate_covered_pct": 0.0,
+    "false_negative_rate_overall_pct": 0.0,
+    "false_negative_rate_covered_pct": 0.0,
+    "uncertain_predictions": 1,
+    "coverage_pct": 98.68,
+    "selective_error_rate_pct": 0.0,
+    "calibration": {
+      "mean_log_loss": 0.0871,
+      "brier_score": 0.0126
+    },
+    "uncertain_examples": [
+      {
+        "true": "REAL",
+        "leaning": "REAL",
+        "confidence": null,
+        "reasons": [
+          "insufficient_vocabulary_coverage"
+        ],
+        "matched_features": 4,
+        "text": "Quantum optics researchers measured entangled photon polarization pairs across metropolitan fiber conduits during weekend calibration runs."
+      }
+    ],
+    "misclassified_examples": []
+  }
+}
